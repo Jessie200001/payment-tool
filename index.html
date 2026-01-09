@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>付款日期計算器 (Payment Date Calculator)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>付款日期計算器</h1>
+            <p class="subtitle">自動計算 30/60 天付款期與工作日</p>
+        </header>
+
+        <main>
+            <div class="card input-section">
+                <div class="form-group">
+                    <label for="ledgerCountry">帳本國 (Ledger Country) <span class="required">*</span></label>
+                    <select id="ledgerCountry" required placeholder=" ">
+                        <!-- <option value="" disabled selected>請選擇 Select...</option> -->
+                        <option value="HK">HK</option>
+                        <option value="VN">VN</option>
+                        <option value="TH">TH</option>
+                        <option value="ID">ID</option>
+                        <option value="TW">TW</option>
+                        <option value="MY">MY</option>
+                        <option value="AU">AU</option>
+                        <option value="SG">SG</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMonth">付款月份 (Payment Month) <span class="required">*</span></label>
+                    <input type="month" id="paymentMonth" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="amount30">30天金額 (Amount 30 Days)</label>
+                        <input type="number" id="amount30" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="amount60">60天金額 (Amount 60 Days)</label>
+                        <input type="number" id="amount60" min="0" step="0.01">
+                    </div>
+                </div>
+
+                <div class="form-group" id="specialCountryGroup" style="display: none;">
+                    <label for="specialCountry">特殊付款國 (Special Payment Country)</label>
+                    <select id="specialCountry" placeholder=" ">
+                        <!-- <option value="" disabled selected>請選擇 Select...</option> -->
+                        <option value="AU">AU</option>
+                        <option value="EU">EU</option>
+                        <option value="JP">JP</option>
+                        <option value="MY">MY</option>
+                        <option value="SG">SG</option>
+                    </select>
+                </div>
+
+                <button id="generateBtn" class="primary-btn">產生結果 (Generate)</button>
+            </div>
+
+            <div class="card result-section hidden" id="resultCard">
+                <div class="result-header">
+                    <h2>計算結果</h2>
+                    <button id="copyBtn" class="secondary-btn">複製文字</button>
+                </div>
+                <div class="result-content">
+                    <p id="resultText"></p>
+                </div>
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="label">30天 Due Date:</span>
+                        <span class="value" id="date30Value">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">60天 Due Date:</span>
+                        <span class="value" id="date60Value">-</span>
+                    </div>
+                </div>
+                <div class="result-details">
+                    <div class="detail-item">
+                        <span class="label">Total</span>
+                        <span class="value" id="totalValue">-</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
